@@ -1,0 +1,37 @@
+﻿@model CateringTradeLMS.Models.StudentGroup
+@{
+    ViewData["Title"] = "Редактирование группы";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-warning">
+                <h4 class="mb-0">Редактирование</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Edit">
+                    <input type="hidden" asp-for="GroupId" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Название группы</label>
+                        <input asp-for="GroupName" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Год поступления</label>
+                        <input asp-for="EnrollmentYear" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Специальность</label>
+                        <select asp-for="SpecialtyId" class="form-select" asp-items="ViewBag.SpecialtyId"></select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Сохранить изменения</button>
+                    <a asp-action="Index" class="btn btn-link w-100 text-center mt-2">Отмена</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

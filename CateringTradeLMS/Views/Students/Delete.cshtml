@@ -1,0 +1,27 @@
+﻿@model CateringTradeLMS.Models.Student
+@{
+    ViewData["Title"] = "Удаление";
+}
+
+<div class="alert alert-danger">
+    <h3>Вы уверены, что хотите удалить этого студента?</h3>
+    <p>Это действие нельзя будет отменить.</p>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">ФИО</dt>
+            <dd class="col-sm-9">@Model.LastName @Model.FirstName @Model.Patronymic</dd>
+
+            <dt class="col-sm-3">Зачетка</dt>
+            <dd class="col-sm-9">@Model.StudentCardNumber</dd>
+        </dl>
+
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="StudentId" />
+            <button type="submit" class="btn btn-danger">Да, удалить</button>
+            <a asp-action="Index" class="btn btn-secondary">Отмена</a>
+        </form>
+    </div>
+</div>

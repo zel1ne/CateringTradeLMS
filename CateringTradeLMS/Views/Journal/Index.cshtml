@@ -1,0 +1,41 @@
+﻿@model IEnumerable<CateringTradeLMS.Models.StudyPlan>
+@{
+    ViewData["Title"] = "Электронный журнал";
+}
+
+<h2 class="mb-4"><i class="bi bi-journal-bookmark-fill"></i> Мои дисциплины</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">За вами пока не закреплены учебные группы.</div>
+}
+else
+{
+    <table class="table table-custom table-hover">
+        <thead>
+            <tr>
+                <th>Группа</th>
+                <th>Предмет</th>
+                <th>Семестр</th>
+                <th>Часы</th>
+                <th>Действие</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td><span class="badge bg-primary fs-6">@item.Group.GroupName</span></td>
+                    <td class="fw-bold">@item.Subject.Name</td>
+                    <td>@item.Semester</td>
+                    <td>@item.HoursTotal</td>
+                    <td>
+                        <a asp-action="SetGrades" asp-route-planId="@item.PlanId" class="btn btn-success btn-sm">
+                            <i class="bi bi-pencil-square"></i> Открыть журнал
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

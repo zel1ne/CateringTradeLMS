@@ -1,0 +1,50 @@
+﻿@model IEnumerable<CateringTradeLMS.Models.Grade>
+@{
+    ViewData["Title"] = "Дашборд";
+}
+
+<h1 class="mb-4">Панель управления</h1>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="stats-card">
+            <div class="stats-number">@ViewBag.StudentCount</div>
+            <div>Студентов</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stats-card" style="border-left-color: #27ae60;">
+            <div class="stats-number">@ViewBag.TeacherCount</div>
+            <div>Преподавателей</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stats-card" style="border-left-color: #3498db;">
+            <div class="stats-number">@ViewBag.GroupCount</div>
+            <div>Групп</div>
+        </div>
+    </div>
+</div>
+
+<h3 class="mt-4 mb-3">Последние оценки</h3>
+<table class="table table-custom">
+    <thead>
+        <tr>
+            <th>Студент</th>
+            <th>Предмет</th>
+            <th>Оценка</th>
+            <th>Дата</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Student.LastName @item.Student.FirstName</td>
+                <td>@item.Plan.Subject.Name</td>
+                <td><span class="badge bg-primary">@item.GradeValue</span></td>
+                <td>@item.GradeDate.ToString("d")</td>
+            </tr>
+        }
+    </tbody>
+</table>

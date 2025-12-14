@@ -1,0 +1,17 @@
+﻿@model CateringTradeLMS.Models.StudentGroup
+@{
+    ViewData["Title"] = "Удаление";
+}
+
+<div class="alert alert-danger text-center">
+    <h3>Удалить группу @Model.GroupName?</h3>
+    <p>Все студенты этой группы останутся без привязки к группе!</p>
+</div>
+
+<div class="text-center">
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="GroupId" />
+        <button type="submit" class="btn btn-danger">Подтвердить удаление</button>
+        <a asp-action="Index" class="btn btn-secondary">Отмена</a>
+    </form>
+</div>
